@@ -1,0 +1,23 @@
+symbol: DIS
+start_date: "2018-01-01"
+end_date: "2024-07-20"
+lookback: 60
+forecast_horizon: 1
+train_ratio: 0.70
+val_ratio: 0.15
+test_ratio: 0.15
+random_seed: 42
+
+model:
+  lstm_units: 64
+  dropout: 0.2
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 50
+  early_stopping_patience: 8
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  artifacts_dir: artifacts
+  reports_dir: reports

@@ -1,0 +1,26 @@
+{
+  "symbol": "DIS",
+  "lookback": 60,
+  "forecast_horizon": 1,
+  "n_samples_total": 1587,
+  "shapes": {
+    "X_train": [
+      1110,
+      60,
+      1
+    ],
+    "X_val": [
+      238,
+      60,
+      1
+    ],
+    "X_test": [
+      239,
+      60,
+      1
+    ]
+  },
+  "period_start": "2018-01-02",
+  "period_end": "2024-07-19",
+  "train_rows": 1152
+}
