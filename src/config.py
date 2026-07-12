@@ -26,7 +26,7 @@ class ModelConfig:
 class AppConfig:
     symbol: str = "DIS"
     start_date: str = "2018-01-01"
-    end_date: str = "2024-07-20"
+    end_date: str = "2026-07-01"
     lookback: int = 60
     forecast_horizon: int = 1
     train_ratio: float = 0.70
@@ -60,7 +60,7 @@ def load_config(path: Path | None = None) -> AppConfig:
     cfg = AppConfig(
         symbol=os.getenv("SYMBOL", data.get("symbol", "DIS")),
         start_date=os.getenv("START_DATE", data.get("start_date", "2018-01-01")),
-        end_date=os.getenv("END_DATE", data.get("end_date", "2024-07-20")),
+        end_date=os.getenv("END_DATE", data.get("end_date", "2026-07-01")),
         lookback=int(data.get("lookback", 60)),
         forecast_horizon=int(data.get("forecast_horizon", 1)),
         train_ratio=float(data.get("train_ratio", 0.70)),
