@@ -1,0 +1,59 @@
+{
+  "model_version": "1.0.0",
+  "symbol": "DIS",
+  "start_date": "2018-01-01",
+  "end_date": "2026-07-01",
+  "lookback": 60,
+  "forecast_horizon": 1,
+  "features": [
+    "close"
+  ],
+  "scaler_type": "MinMaxScaler",
+  "metrics": {
+    "mae": 1.4949595928192139,
+    "rmse": 2.2092583179473877,
+    "mape": 1.4373576641082764
+  },
+  "trained_at": "2026-07-13T00:10:22.499906+00:00",
+  "framework": "2.21.0",
+  "random_seed": 42,
+  "hyperparameters": {
+    "lstm_units": 64,
+    "dropout": 0.1,
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "epochs": 50
+  },
+  "data_metadata": {
+    "symbol": "DIS",
+    "lookback": 60,
+    "forecast_horizon": 1,
+    "n_samples_total": 2074,
+    "shapes": {
+      "X_train": [
+        1451,
+        60,
+        1
+      ],
+      "X_val": [
+        311,
+        60,
+        1
+      ],
+      "X_test": [
+        312,
+        60,
+        1
+      ]
+    },
+    "period_start": "2018-01-02",
+    "period_end": "2026-06-30",
+    "train_rows": 1493
+  },
+  "model_selection": {
+    "experiment": "exp_03_less_dropout",
+    "selection_metric": "min_val_loss",
+    "min_val_loss": 0.00026838708436116576,
+    "validation_rank": 1
+  }
+}
