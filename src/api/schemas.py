@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from typing import Any
+import math
 
 from pydantic import BaseModel, Field, field_validator
 
@@ -31,6 +32,35 @@ class PredictRequest(BaseModel):
         if len(v) > 10000:
             raise ValueError("Máximo de 10000 pontos por requisição.")
         return v
+    
+    @field_validator("close")
+    @classmethod
+    def validate_close(
+        cls,
+        values: list[float],
+    ) -> list[float]:
+        if any(
+            not math.isfinite(price)
+            for price in values
+        ):
+            raise ValueError(
+                "Os preços close devem ser números finitos."
+            )
+
+        if any(
+            price <= 0
+            for price in values
+        ):
+            raise ValueError(
+                "Todos os preços close devem ser positivos."
+            )
+
+        if len(values) > 10000:
+            raise ValueError(
+                "Máximo de 10000 pontos por requisição."
+            )
+
+        return values
 
 
 class PredictResponse(BaseModel):

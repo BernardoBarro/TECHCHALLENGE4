@@ -7,6 +7,7 @@ import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
+from urllib import request
 
 import psutil
 from fastapi import FastAPI, HTTPException, Request
@@ -24,12 +25,15 @@ from src.api.schemas import (
     ReadyResponse,
     utc_now_iso,
 )
-from src.config import ROOT_DIR, load_config
+from src.config import load_config
 
 logging.basicConfig(level=os.getenv("LOG_LEVEL", "INFO"))
 logger = logging.getLogger(__name__)
 
-MEMORY_GAUGE = Gauge("process_resident_memory_bytes", "Memória RSS do processo")
+MEMORY_GAUGE = Gauge(
+    "app_process_resident_memory_bytes",
+    "Memória RSS do processo da API",
+)
 
 # Ícone mínimo para evitar 404 quando o navegador abre /docs
 _FAVICON_ICO = base64.b64decode(
@@ -107,8 +111,24 @@ async def predict(body: PredictRequest, request: Request):
             request,
         )
 
-    horizon = int(inference_service.metadata.get("forecast_horizon", 1))
-    steps = min(body.steps, horizon)
+    horizon = int(
+        inference_service.metadata.get(
+            "forecast_horizon",
+            1,
+        )
+    )
+
+    if body.steps > horizon:
+        raise _error(
+            400,
+            (
+                f"O modelo suporta no máximo {horizon} "
+                "passo(s) de previsão."
+            ),
+            request,
+        )
+
+    steps = body.steps
 
     try:
         predictions = inference_service.predict(body.close, steps=steps)

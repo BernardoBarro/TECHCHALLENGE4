@@ -20,7 +20,20 @@ def predict_close(
     if steps < 1:
         raise ValueError("steps deve ser >= 1")
 
-    window = np.array(close_prices[-lookback:], dtype=np.float32).reshape(-1, 1)
+    window = np.asarray(
+        close_prices[-lookback:],
+        dtype=np.float32,
+    ).reshape(-1, 1)
+
+    if not np.isfinite(window).all():
+        raise ValueError(
+            "A série contém valores não finitos."
+        )
+
+    if np.any(window <= 0):
+        raise ValueError(
+            "Todos os preços devem ser positivos."
+        )
     scaled = scaler.transform(window)
     X = scaled.reshape(1, lookback, 1)
 
