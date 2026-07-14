@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import gc
 import json
 import sys
@@ -56,6 +57,45 @@ EXPERIMENTS = [
     },
 ]
 
+REFINEMENT_EXPERIMENTS = [
+    {
+        "name": "refine_01_extended",
+        "lstm_units": 64,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 250,
+        "early_stopping_patience": 12,
+    },
+    {
+        "name": "refine_02_no_dropout",
+        "lstm_units": 64,
+        "dropout": 0.0,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 250,
+        "early_stopping_patience": 12,
+    },
+    {
+        "name": "refine_03_batch_16",
+        "lstm_units": 64,
+        "dropout": 0.1,
+        "learning_rate": 0.001,
+        "batch_size": 16,
+        "epochs": 250,
+        "early_stopping_patience": 12,
+    },
+    {
+        "name": "refine_04_no_dropout_extended",
+        "lstm_units": 64,
+        "dropout": 0.0,
+        "learning_rate": 0.001,
+        "batch_size": 32,
+        "epochs": 250,
+        "early_stopping_patience": 20,
+    },
+]
+
 
 def load_raw_data(config: AppConfig) -> pd.DataFrame:
     """Carrega o CSV definitivo do experimento."""
@@ -97,12 +137,20 @@ def create_experiment_config(
     """Cria uma configuração isolada para um experimento."""
 
     model_config = replace(
-        base_config.model,
-        lstm_units=experiment["lstm_units"],
-        dropout=experiment["dropout"],
-        learning_rate=experiment["learning_rate"],
-        batch_size=experiment["batch_size"],
-    )
+    base_config.model,
+    lstm_units=experiment["lstm_units"],
+    dropout=experiment["dropout"],
+    learning_rate=experiment["learning_rate"],
+    batch_size=experiment["batch_size"],
+    epochs=experiment.get(
+        "epochs",
+        base_config.model.epochs,
+    ),
+    early_stopping_patience=experiment.get(
+        "early_stopping_patience",
+        base_config.model.early_stopping_patience,
+    ),
+)
 
     experiment_artifacts = (
         base_config.artifacts_dir
@@ -129,6 +177,14 @@ def create_experiment_config(
 
 
 def main() -> None:
+    args = parse_args()
+
+    experiments = (
+        EXPERIMENTS
+        if args.suite == "initial"
+        else REFINEMENT_EXPERIMENTS
+    )
+
     base_config = load_config()
     dataframe = load_raw_data(base_config)
 
@@ -145,12 +201,12 @@ def main() -> None:
     print("\nEXPERIMENTOS DE HIPERPARÂMETROS")
     print(f"Ticker:       {base_config.symbol}")
     print(f"Lookback:     {base_config.lookback}")
-    print(f"Experimentos: {len(EXPERIMENTS)}")
+    print(f"Experimentos: {len(experiments)}")
 
-    for index, experiment in enumerate(EXPERIMENTS, start=1):
+    for index, experiment in enumerate(experiments, start=1):
         print("\n" + "=" * 70)
         print(
-            f"EXPERIMENTO {index}/{len(EXPERIMENTS)}: "
+            f"EXPERIMENTO {index}/{len(experiments)}: "
             f"{experiment['name']}"
         )
         print("=" * 70)
@@ -242,14 +298,20 @@ def main() -> None:
         np.arange(1, len(results_table) + 1),
     )
 
+    result_name = (
+        "experiment_results"
+        if args.suite == "initial"
+        else "refinement_results"
+    )
+
     csv_path = (
         base_config.reports_dir
-        / "experiment_results.csv"
+        / f"{result_name}.csv"
     )
 
     json_path = (
         base_config.reports_dir
-        / "experiment_results.json"
+        / f"{result_name}.json"
     )
 
     results_table.to_csv(
@@ -313,6 +375,21 @@ def main() -> None:
 
     print("\nEXPERIMENTOS CONCLUÍDOS COM SUCESSO!")
 
+def parse_args() -> argparse.Namespace:
+    """Lê o conjunto de experimentos que será executado."""
+
+    parser = argparse.ArgumentParser(
+        description="Executa experimentos da LSTM."
+    )
+
+    parser.add_argument(
+        "--suite",
+        choices=["initial", "refinement"],
+        default="initial",
+        help="Conjunto de experimentos que será executado.",
+    )
+
+    return parser.parse_args()
 
 if __name__ == "__main__":
     main()

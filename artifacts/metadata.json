@@ -10,19 +10,19 @@
   ],
   "scaler_type": "MinMaxScaler",
   "metrics": {
-    "mae": 1.4949595928192139,
-    "rmse": 2.2092583179473877,
-    "mape": 1.4373576641082764
+    "mae": 1.2947068214416504,
+    "rmse": 1.9141486883163452,
+    "mape": 1.241727352142334
   },
-  "trained_at": "2026-07-13T00:10:22.499906+00:00",
+  "trained_at": "2026-07-14T00:17:12.021502+00:00",
   "framework": "2.21.0",
   "random_seed": 42,
   "hyperparameters": {
     "lstm_units": 64,
-    "dropout": 0.1,
+    "dropout": 0.0,
     "learning_rate": 0.001,
     "batch_size": 32,
-    "epochs": 50
+    "epochs": 250
   },
   "data_metadata": {
     "symbol": "DIS",
@@ -51,9 +51,12 @@
     "train_rows": 1493
   },
   "model_selection": {
-    "experiment": "exp_03_less_dropout",
+    "experiment": "refine_04_no_dropout_extended",
     "selection_metric": "min_val_loss",
-    "min_val_loss": 0.00026838708436116576,
-    "validation_rank": 1
+    "min_val_loss": 0.00018956218264065683,
+    "validation_rank": 1,
+    "best_epoch": 121,
+    "epochs_configured": 250,
+    "epochs_executed": 141
   }
 }

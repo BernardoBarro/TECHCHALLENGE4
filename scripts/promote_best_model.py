@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import shutil
 import sys
@@ -67,13 +68,37 @@ def copy_files(
             f"Copiado: {source} -> {destination}"
         )
 
+def parse_args() -> argparse.Namespace:
+    """Lê o arquivo com os resultados dos experimentos."""
+
+    parser = argparse.ArgumentParser(
+        description="Promove o melhor experimento para o modelo final."
+    )
+
+    parser.add_argument(
+        "--results-file",
+        default="experiment_results.json",
+        help=(
+            "Nome do arquivo JSON localizado dentro "
+            "da pasta de relatórios."
+        ),
+    )
+
+    return parser.parse_args()
+
 
 def main() -> None:
+    args = parse_args()
     config = load_config()
 
     experiments_result_path = (
         config.reports_dir
-        / "experiment_results.json"
+        / args.results_file
+    )
+
+    print(
+        f"Arquivo de resultados utilizado: "
+        f"{experiments_result_path}"
     )
 
     experiments_result = load_json(
@@ -142,6 +167,15 @@ def main() -> None:
         ],
         "validation_rank": best_experiment[
             "validation_rank"
+        ],
+        "best_epoch": best_experiment[
+            "best_epoch"
+        ],
+        "epochs_configured": best_experiment[
+            "epochs_configured"
+        ],
+        "epochs_executed": best_experiment[
+            "epochs_executed"
         ],
     }
 
