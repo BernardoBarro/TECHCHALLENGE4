@@ -23,15 +23,6 @@ class ReadyResponse(BaseModel):
 class PredictRequest(BaseModel):
     close: list[float] = Field(..., min_length=1)
     steps: int = Field(default=1, ge=1, le=30)
-
-    @field_validator("close")
-    @classmethod
-    def validate_positive(cls, v: list[float]) -> list[float]:
-        if any(p <= 0 for p in v):
-            raise ValueError("Todos os preços close devem ser positivos.")
-        if len(v) > 10000:
-            raise ValueError("Máximo de 10000 pontos por requisição.")
-        return v
     
     @field_validator("close")
     @classmethod
