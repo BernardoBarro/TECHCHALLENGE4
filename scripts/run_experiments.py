@@ -26,6 +26,8 @@ EXPERIMENTS = [
         "dropout": 0.2,
         "learning_rate": 0.001,
         "batch_size": 32,
+        "epochs": 50,
+        "early_stopping_patience": 8,
     },
     {
         "name": "exp_02_smaller",
@@ -33,6 +35,8 @@ EXPERIMENTS = [
         "dropout": 0.1,
         "learning_rate": 0.001,
         "batch_size": 32,
+        "epochs": 50,
+        "early_stopping_patience": 8,
     },
     {
         "name": "exp_03_less_dropout",
@@ -40,6 +44,8 @@ EXPERIMENTS = [
         "dropout": 0.1,
         "learning_rate": 0.001,
         "batch_size": 32,
+        "epochs": 50,
+        "early_stopping_patience": 8,
     },
     {
         "name": "exp_04_lower_learning_rate",
@@ -47,6 +53,8 @@ EXPERIMENTS = [
         "dropout": 0.2,
         "learning_rate": 0.0005,
         "batch_size": 32,
+        "epochs": 50,
+        "early_stopping_patience": 8,
     },
     {
         "name": "exp_05_larger_model",
@@ -54,6 +62,8 @@ EXPERIMENTS = [
         "dropout": 0.2,
         "learning_rate": 0.0005,
         "batch_size": 32,
+        "epochs": 50,
+        "early_stopping_patience": 8,
     },
 ]
 
